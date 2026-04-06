@@ -1,0 +1,37 @@
+# Docker Build Context Ignore File
+
+# Python
+__pycache__
+*.pyc
+.Python
+venv/
+.venv
+env/
+
+# IDEs
+.vscode
+.idea
+*.swp
+
+# Data and models (optional - comment out to include in Docker build)
+# data/
+# models/
+
+# Logs
+logs/
+
+# Git
+.git
+.gitignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+.coverage
+.pytest_cache
+
+# Temp
+*.tmp
+*.log

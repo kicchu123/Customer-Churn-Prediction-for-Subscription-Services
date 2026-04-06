@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  churn-predictor:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    container_name: churn-predictor-app
+
+  # Optional: PostgreSQL database for storing predictions
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: churn_predictions
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: password
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   container_name: churn-db
+
+volumes:
+  postgres_data:

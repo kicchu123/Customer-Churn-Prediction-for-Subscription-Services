@@ -1,0 +1,103 @@
+# Configuration file for Customer Churn Prediction Project
+
+# Data Configuration
+data:
+  raw_path: 'data/raw/customer_churn_data.csv'
+  processed_path: 'data/processed/customer_churn_processed.csv'
+  test_size: 0.2
+  random_state: 42
+  validation_size: 0.2  # For train-val-test split
+
+# Feature Engineering
+features:
+  numerical_features:
+    - 'tenure'
+    - 'MonthlyCharges'
+    - 'TotalCharges'
+  categorical_features:
+    - 'gender'
+    - 'SeniorCitizen'
+    - 'Partner'
+    - 'Dependents'
+    - 'PhoneService'
+    - 'MultipleLines'
+    - 'InternetService'
+    - 'OnlineSecurity'
+    - 'OnlineBackup'
+    - 'DeviceProtection'
+    - 'TechSupport'
+    - 'StreamingTV'
+    - 'StreamingMovies'
+    - 'Contract'
+    - 'PaperlessBilling'
+    - 'PaymentMethod'
+  target: 'Churn'
+
+# Preprocessing
+preprocessing:
+  scaling_method: 'standard'  # 'standard' or 'minmax'
+  encoding_method: 'onehot'  # 'onehot' or 'label'
+  handle_missing: 'mean'  # 'mean', 'median', or 'drop'
+
+# Model Configuration
+model:
+  type: 'ensemble'  # 'logistic_regression', 'random_forest', 'xgboost', 'ensemble'
+  random_state: 42
+  n_jobs: -1  # Use all available cores
+  
+  # Logistic Regression
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    solver: 'lbfgs'
+  
+  # Random Forest
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 2
+  
+  # XGBoost
+  xgboost:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 5
+    subsample: 0.8
+    colsample_bytree: 0.8
+  
+  # Hyperparameter Tuning
+  hyperparameter_tuning:
+    enabled: true
+    method: 'randomized'  # 'grid' or 'randomized'
+    cv_folds: 5
+    n_iter: 20  # For RandomizedSearchCV
+
+# Evaluation Metrics
+evaluation:
+  metrics:
+    - 'accuracy'
+    - 'precision'
+    - 'recall'
+    - 'f1'
+    - 'roc_auc'
+  threshold: 0.5
+
+# Logging
+logging:
+  level: 'INFO'  # 'DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'
+  log_file: 'logs/churn_prediction.log'
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+
+# Model Versioning
+versioning:
+  enabled: true
+  models_dir: 'models'
+  save_best_model: true
+  save_all_models: false
+
+# Web App Configuration
+app:
+  port: 8501
+  host: 'localhost'
+  theme: 'light'
